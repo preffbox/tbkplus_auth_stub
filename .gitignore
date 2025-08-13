@@ -1,0 +1,48 @@
+# === Виртуальное окружение ===
+.venv/
+venv/
+env/
+env2/
+env3/
+ENV/
+
+# === Переменные окружения ===
+.env
+.env.local
+.env.*.local
+
+# === Логи и временные файлы ===
+logs/
+tmp/
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*~
+.pytest_cache/
+__pycache__/
+
+# === Системные файлы ===
+.DS_Store
+Thumbs.db
+
+# === Django ===
+*.sqlite3
+*.db
+db.sqlite3
+
+# === Git (самоисключение) ===
+.git/
+
+# === Media (загружаемые файлы) ===
+/media/*
+!/media/.gitkeep
+
+# === Static (если собираешься использовать collectstatic) ===
+# Раскомментируй, если хочешь, чтобы статика собиралась на сервере
+/static/*
+!/static/.gitkeep
+
+# === Локальные настройки ===
+local_settings.py

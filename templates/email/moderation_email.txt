@@ -1,0 +1,12 @@
+Запрос на регистрацию сотрудника
+
+Компания: {{ pending.company_name }} (ИНН {{ pending.inn }})
+Заявитель: {{ pending.last_name }} {{ pending.first_name }} — {{ pending.email }}
+
+Уже зарегистрированные пользователи:
+{% for u in existing_users %}- {{ u.last_name }} {{ u.first_name }} — {{ u.email }} ({{ u.date_joined|date:"d.m.Y H:i" }})
+{% empty %}- нет
+{% endfor %}
+
+Одобрить: {{ approve_url }}
+Отклонить: {{ deny_url }}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><body style="font-family:Segoe UI,Arial,sans-serif">
+  <h2>Запрос на регистрацию сотрудника</h2>
+  <p><strong>Компания:</strong> {{ pending.company_name }} (ИНН {{ pending.inn }})</p>
+  <p><strong>Заявитель:</strong> {{ pending.last_name }} {{ pending.first_name }} — {{ pending.email }}</p>
+  <h3>Уже зарегистрированные пользователи этой компании:</h3>
+  {% if existing_users %}
+    <ul>
+      {% for u in existing_users %}
+        <li>{{ u.last_name }} {{ u.first_name }} — {{ u.email }} ({{ u.date_joined|date:"d.m.Y H:i" }})</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Пока нет зарегистрированных пользователей.</p>
+  {% endif %}
+  <p style="margin-top:16px">
+    <a href="{{ approve_url }}" style="background:#188447;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Одобрить</a>
+    <a href="{{ deny_url }}" style="background:#a11b1b;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin-left:12px">Отклонить</a>
+  </p>
+</body></html>

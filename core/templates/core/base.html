@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ТБК Плюс{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103476399', 'ym');
+        ym(103476399, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/103476399" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <link rel="icon" href="{% static 'img/favicon.ico' %}">
+    <link href="https://fonts.googleapis.com/css?family=Segoe+UI:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .tbk-logout-link{background:none;border:none;padding:0;margin:0;color:#166db2;text-decoration:underline;cursor:pointer;font:inherit}
+        .tbk-logout-form{display:inline}
+        nav a + .tbk-logout-form{margin-left:12px}
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo-area">
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'img/logo.png' %}" alt="ТБК Плюс">
+                </a>
+            </div>
+            <nav>
+                <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Главная</a>
+                <a href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}class="active"{% endif %}>Документы</a>
+                <a href="{% url 'partnership' %}" {% if request.resolver_match.url_name == 'partnership' %}class="active"{% endif %}>Партнёрство</a>
+                <a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}class="active"{% endif %}>Контакты</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}">Личный кабинет</a>
+                    <form class="tbk-logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="tbk-logout-link">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Вход</a>
+                {% endif %}
+            </nav>
+            <div class="contact-info">
+                <div>
+                    <b>Email:</b>
+                    <a href="mailto:info@tbkplus.ru">info@tbkplus.ru</a>
+                </div>
+                <div>
+                    <b>Тел.:</b>
+                    <a href="tel:+74957771869">+7 (495) 777-18-69</a>
+                    <span class="small">(многоканальный)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        &copy; {% now "Y" %} ТБК Плюс — Технологии. Безопасность. Комфорт.
+    </footer>
+
+    <!-- FLAGS: DEBUG={{ DEBUG }} ENABLE_ACCOUNTS={{ ENABLE_ACCOUNTS }} -->
+</body>
+</html>

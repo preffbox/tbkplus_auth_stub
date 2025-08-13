@@ -1,0 +1,11 @@
+<!-- templates/accounts/client_list.html -->
+<h2>Клиенты</h2>
+<a href="{% url 'accounts:client_create' %}">Добавить клиента</a>
+<ul>
+  {% for client in clients %}
+    <li>
+      <a href="{% url 'accounts:client_detail' client.pk %}">{{ client.short_name }}</a>
+      (ИНН: {{ client.inn }})
+    </li>
+  {% endfor %}
+</ul>

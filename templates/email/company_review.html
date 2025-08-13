@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <body style="margin:0;padding:0;background:#f5f7fb;">
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f5f7fb;padding:24px 0;">
+      <tr><td align="center">
+        <table width="680" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;border-radius:12px;overflow:hidden;font-family:Segoe UI,Arial,sans-serif;color:#222;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+          <tr>
+            <td style="background:#188447;padding:16px 24px;color:#fff;font-weight:700;">ТБК Плюс — Модерация регистрации</td>
+          </tr>
+          <tr>
+            <td style="padding:24px;">
+              <h2 style="margin:0 0 12px 0;color:#188447;">Новая заявка по существующему ИНН</h2>
+              <p style="margin:0 12px 16px 0;">Компания: <b>{{ pending.company_name }}</b></p>
+              <p style="margin:0 12px 16px 0;">ИНН: <b>{{ pending.inn }}</b></p>
+              <p style="margin:0 12px 16px 0;">Заявитель: <b>{{ pending.last_name }} {{ pending.first_name }}</b> &lt;{{ pending.email }}&gt;</p>
+
+              {% if existing_users %}
+                <h3 style="margin:20px 0 10px 0;">Уже зарегистрированные пользователи:</h3>
+                <table width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse;border:1px solid #e5e7eb;">
+                  <tr style="background:#f7f9fb;">
+                    <th align="left">E‑mail</th><th align="left">Фамилия</th><th align="left">Имя</th><th align="left">Дата регистрации</th>
+                  </tr>
+                  {% for u in existing_users %}
+                  <tr style="border-top:1px solid #e5e7eb;">
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.last_name }}</td>
+                    <td>{{ u.first_name }}</td>
+                    <td>{{ u.date_joined }}</td>
+                  </tr>
+                  {% endfor %}
+                </table>
+              {% else %}
+                <p style="margin:16px 0;">По этому ИНН активных пользователей не найдено.</p>
+              {% endif %}
+
+              <p style="margin:24px 0;">
+                <a href="{{ approve_url }}" style="background:#188447;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;display:inline-block;font-weight:600;margin-right:10px;">Одобрить</a>
+                <a href="{{ deny_url }}" style="background:#b51d2a;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;display:inline-block;font-weight:600;">Отклонить</a>
+              </p>
+
+              <p style="margin:24px 0 0 0;font-size:12px;color:#6b7280;">Вы получили это письмо как ответственный модератор.</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#f0f2f5;padding:14px 24px;font-size:12px;color:#6b7280;">© {% now "Y" %} ТБК Плюс</td>
+          </tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>

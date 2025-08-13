@@ -1,0 +1,24 @@
+{% extends "accounts/base.html" %}
+{% block content %}
+<h2>Карточка клиента: {{ client.short_name }} (ИНН: {{ client.inn }})</h2>
+<p><strong>Полное наименование:</strong> {{ client.full_name }}</p>
+<p><strong>Плательщик:</strong> {{ client.payer_name }} (ИНН: {{ client.payer_inn }})</p>
+<p><strong>Привлечён агентом:</strong> {{ client.agent_name }}</p>
+<p><strong>Основной менеджер:</strong> {{ client.main_manager }}</p>
+<p><strong>Запасной менеджер:</strong> {{ client.backup_manager }}</p>
+<p><strong>Основной специалист:</strong> {{ client.main_specialist }}</p>
+<p><strong>Запасной специалист:</strong> {{ client.backup_specialist }}</p>
+
+<hr>
+<h3>Договоры с клиентом</h3>
+<a href="{% url 'accounts:contract_create' client.id %}">Добавить договор</a>
+<ul>
+  {% for contract in contracts %}
+    <li>№{{ contract.number }} от {{ contract.date }} — {{ contract.manager }}, {{ contract.sales_specialist }}</li>
+  {% empty %}
+    <li>Нет договоров</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'accounts:client_list' %}">← К списку клиентов</a>
+{% endblock %}

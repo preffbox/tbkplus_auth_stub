@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — Клиент{% endblock %}
+{% block content %}
+<div class="auth-container" style="max-width: 900px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 12px;">
+  <h2>Личный кабинет Клиента</h2>
+  <p>Добро пожаловать, {{ user.get_full_name|default:user.username }}!</p>
+
+  <div style="margin-top: 20px;">
+    <ul>
+      <li><a href="#">📄 Мои договоры</a></li>
+      <li><a href="#">💬 Чаты с менеджером</a></li>
+      <li><a href="#">📦 Отслеживание грузов</a></li>
+      <li><a href="#">📅 Запланированные события</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

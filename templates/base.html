@@ -1,0 +1,136 @@
+<!-- ===== FILE: templates/base.html (ОБНОВЛЁН: заглушка только при ENABLE_ACCOUNTS=False) ===== -->
+{% load static %}
+{% load group_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ТБК Плюс{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103476399', 'ym');
+        ym(103476399, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/103476399" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <link rel="icon" href="{% static 'img/favicon.ico' %}">
+    <link href="https://fonts.googleapis.com/css?family=Segoe+UI:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .tbk-logout-link{background:none;border:none;padding:0;margin:0;color:#166db2;text-decoration:underline;cursor:pointer;font:inherit}
+        .tbk-logout-form{display:inline}
+        nav a + .tbk-logout-form{margin-left:12px}
+        .tbk-modal-backdrop{position:fixed;inset:0;display:none;background:rgba(0,0,0,.45);z-index:9998}
+        .tbk-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:9999;background:#fff;border-radius:12px;max-width:520px;width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.2);font-family:'Segoe UI',Arial,sans-serif}
+        .tbk-modal header{padding:14px 18px;border-bottom:1px solid #eef1f4;font-weight:700}
+        .tbk-modal .tbk-modal-body{padding:16px 18px;line-height:1.5;color:#333}
+        .tbk-modal footer{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;border-top:1px solid #eef1f4}
+        .tbk-btn{appearance:none;border:1px solid #d6dbe1;background:#f7f9fb;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+        .tbk-btn-primary{background:#188447;color:#fff;border-color:#188447}
+        .tbk-btn:focus{outline:2px solid rgba(24,132,71,.25);outline-offset:2px}
+        .tbk-muted{color:#6b7280;font-size:.9rem}
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo-area">
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'img/logo.png' %}" alt="ТБК Плюс">
+                </a>
+            </div>
+            <nav>
+                <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Главная</a>
+                <a href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}class="active"{% endif %}>Документы</a>
+                <a href="{% url 'partnership' %}" {% if request.resolver_match.url_name == 'partnership' %}class="active"{% endif %}>Партнёрство</a>
+                <a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}class="active"{% endif %}>Контакты</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}">Личный кабинет</a>
+                    {% if user|has_group:"internal_attractor" %}
+                        <a href="{% url 'accounts:internal_attractor_dashboard' %}">Мои бонусы</a>
+                    {% endif %}
+                    <form class="tbk-logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}<button type="submit" class="tbk-logout-link">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Вход</a>
+                {% endif %}
+
+            </nav>
+            <div class="contact-info">
+                <div>
+                    <b>Email:</b>
+                    <a href="mailto:info@tbkplus.ru">info@tbkplus.ru</a>
+                </div>
+                <div>
+                    <b>Тел.:</b>
+                    <a href="tel:+74957771869">+7 (495) 777-18-69</a>
+                    <span class="small">(многоканальный)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        &copy; {% now "Y" %} ТБК Плюс — Технологии. Безопасность. Комфорт.
+    </footer>
+
+    {% if not ENABLE_ACCOUNTS %}
+    <!-- Заглушка включена только когда ЛК отключён глобально -->
+    <div class="tbk-modal-backdrop" id="tbkBackdrop" aria-hidden="true"></div>
+    <div class="tbk-modal" id="tbkModal" role="dialog" aria-modal="true" aria-labelledby="tbkModalTitle" aria-describedby="tbkModalDesc">
+        <header id="tbkModalTitle">Личный кабинет — в разработке</header>
+        <div class="tbk-modal-body">
+            <p id="tbkModalDesc">Функционал авторизации и личного кабинета находится в стадии разработки. Пожалуйста, зайдите позже.</p>
+            <p class="tbk-muted">Если вам важно связаться сейчас — напишите на <a href="mailto:info@tbkplus.ru">info@tbkplus.ru</a> или позвоните по номеру <a href="tel:+74957771869">+7 (495) 777‑18‑69</a>.</p>
+        </div>
+        <footer>
+            <a class="tbk-btn" href="mailto:info@tbkplus.ru">Написать</a>
+            <button type="button" class="tbk-btn tbk-btn-primary" id="tbkClose">Понятно</button>
+        </footer>
+    </div>
+
+    <script>
+    (function(){
+        var links = document.querySelectorAll('a.tbk-auth-stub[data-stub="auth"]');
+        if(!links.length) return;
+        var backdrop = document.getElementById('tbkBackdrop');
+        var modal = document.getElementById('tbkModal');
+        var closeBtn = document.getElementById('tbkClose');
+        var lastFocused = null;
+        function openModal(){
+            lastFocused = document.activeElement;
+            backdrop.style.display = 'block';
+            modal.style.display = 'block';
+            if(closeBtn) closeBtn.focus();
+            document.addEventListener('keydown', onEsc);
+        }
+        function closeModal(){
+            backdrop.style.display = 'none';
+            modal.style.display = 'none';
+            document.removeEventListener('keydown', onEsc);
+            if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        }
+        function onEsc(e){ if(e.key === 'Escape') closeModal(); }
+        links.forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); openModal(); }); });
+        if(backdrop) backdrop.addEventListener('click', closeModal);
+        if(closeBtn) closeBtn.addEventListener('click', closeModal);
+    })();
+    </script>
+    {% endif %}
+</body>
+</html>

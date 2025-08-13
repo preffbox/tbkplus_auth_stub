@@ -1,0 +1,7 @@
+<!-- ===== FILE: templates/registration/_logout_form.html (НОВЫЙ: безопасный POST-выход) ===== -->
+<form method="post" action="{% url 'logout' %}" style="display:inline;">
+  {% csrf_token %}
+  <button type="submit" style="background:none;border:none;color:#166db2;cursor:pointer;text-decoration:underline;padding:0;">
+    Выйти
+  </button>
+</form>

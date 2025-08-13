@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}CRM{% endblock %}</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2em; background: #f7f7f7; color: #222; }
+      h1, h2, h3 { color: #005187; }
+      a { color: #2060b5; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      form { background: #fff; padding: 2em; border-radius: 8px; box-shadow: 0 0 8px #ccc; }
+      button { padding: 0.5em 1.5em; background: #005187; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+      button:hover { background: #2060b5; }
+      ul { padding-left: 1.5em; }
+      li { margin-bottom: 0.4em; }
+      .msg { padding: 10px 14px; border-radius: 6px; background: #eef7ff; color:#1c4a7f; margin: 12px 0; }
+      .msg.error { background: #ffecec; color: #a30000; }
+      .msg.success { background: #e8fbec; color: #0c6a2d; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'accounts:client_list' %}">CRM — управление клиентами</a></h1>
+        <hr>
+    </header>
+    <main>
+        {% if messages %}
+          {% for message in messages %}
+            <div class="msg {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Контакты | ТБК Плюс{% endblock %}
+
+{% block meta %}
+<meta name="description" content="Контакты ТБК Плюс: телефон, e-mail, адрес офиса в Твери, Telegram, онлайн-форма обратной связи. Всегда на связи — для клиентов и партнёров.">
+<meta property="og:title" content="Контакты | ТБК Плюс">
+<meta property="og:description" content="Телефон, e-mail, адрес: 170002, Тверь, Александровский пер., 2А, офис 4. Telegram, обратная связь, карта проезда.">
+<meta property="og:url" content="https://tbkplus.ru/contacts/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tbkplus.ru/static/img/logo.png">
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Стили для полей формы */
+    input, textarea, select {
+        padding: 8px 10px;
+        border: 1px solid #e2e2e2;
+        border-radius: 7px;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: #188447;
+        box-shadow: 0 0 0 2px rgba(24, 132, 71, 0.2);
+    }
+
+    /* Ошибки валидации */
+    .errorlist {
+        color: #d9534f;
+        font-size: 0.9rem;
+        margin: -8px 0 8px;
+        padding-left: 5px;
+    }
+</style>
+
+<section style="max-width:700px; margin:38px auto 32px auto; background:#fff; border-radius:18px; box-shadow:0 2px 12px #18844714; padding:32px 26px;">
+    <h2 style="color:#188447; text-align:center; font-size:2.1rem; margin-bottom:24px;">
+        <span style="font-size:2rem; vertical-align:middle;">📞</span> Контакты
+    </h2>
+
+    <!-- Отображение сообщений Django -->
+    {% if messages %}
+        {% for message in messages %}
+            <div style="color:{% if message.tags == 'error' %}#d9534f{% else %}#188447{% endif %}; text-align:center; font-size:1.09rem; font-weight:600; margin:10px 0; padding:8px; border-radius:7px; background:{% if message.tags == 'error' %}#f9eaea{% else %}#e8f5ea{% endif %};">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start; margin-bottom:22px;">
+        <div>
+            <div style="margin-bottom:16px;">
+                <b style="color:#166db2;">Телефон:</b>
+                <a href="tel:+74957771869" style="color:#188447; text-decoration:none; font-size:1.12rem; font-weight:500;">+7 (495) 777-18-69</a>
+            </div>
+            <div style="margin-bottom:16px;">
+                <b style="color:#166db2;">E-mail:</b>
+                <a href="mailto:info@tbkplus.ru" style="color:#188447; text-decoration:none; font-size:1.1rem;">info@tbkplus.ru</a>
+            </div>
+            <div style="margin-bottom:16px;">
+                <b style="color:#166db2;">Telegram:</b>
+                <a href="https://t.me/tbkplus " style="color:#188447; text-decoration:none; font-size:1.07rem;">@tbkplus</a>
+            </div>
+            <div>
+                <b style="color:#166db2;">Адрес:</b>
+                <span style="color:#222; font-size:1.03rem;">
+                    170002, Тверская область, г. Тверь, Александровский переулок, дом 2А, офис 4
+                </span>
+            </div>
+        </div>
+
+        <div style="background:#f8fafd; border-radius:10px; padding:16px 18px;">
+            <h3 style="color:#166db2; font-size:1.06rem; margin:0 0 12px 0; text-align:center;">Форма обратной связи</h3>
+
+            <!-- Форма с подписями и Django-полями -->
+            <form method="post" style="display:flex; flex-direction:column; gap:10px;">
+                {% csrf_token %}
+
+                <!-- Имя -->
+                <label for="{{ form.name.id_for_label }}" style="font-weight:500; color:#222;">Ваше имя *</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+
+                <!-- Email -->
+                <label for="{{ form.email.id_for_label }}" style="font-weight:500; color:#222;">E-mail *</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+
+                <!-- Телефон -->
+                <label for="{{ form.phone.id_for_label }}" style="font-weight:500; color:#222;">Телефон</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+
+                <!-- Сообщение -->
+                <label for="{{ form.message.id_for_label }}" style="font-weight:500; color:#222;">Сообщение *</label>
+                {{ form.message }}
+                {{ form.message.errors }}
+
+                <button type="submit" style="background:#188447; color:#fff; border:none; border-radius:7px; padding:10px 0; font-size:1.07rem; font-weight:600; cursor:pointer; margin-top:6px; transition:background 0.14s;">
+                    Отправить
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div style="margin:24px 0 0 0;">
+        <h3 style="color:#188447; font-size:1.05rem; margin-bottom:10px; text-align:center;">Мы на карте</h3>
+        <div style="width:100%; max-width:620px; margin:0 auto; border-radius:13px; overflow:hidden;">
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=35.893926%2C56.839776&z=17&mode=whatshere&whatshere%5Bpoint%5D=35.893926%2C56.839776&whatshere%5Bzoom%5D=17&origin=jsapi_2_1_78" width="100%" height="240" frameborder="0" allowfullscreen="true"></iframe>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

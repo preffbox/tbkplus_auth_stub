@@ -1,0 +1,82 @@
+<!-- ===== FILE: templates/registration/login.html (исправлено: убран вложенный form, мелкие правки) ===== -->
+{% extends "base.html" %}
+{% block title %}Вход в Личный кабинет — ТБК Плюс{% endblock %}
+{% block content %}
+<div class="auth-container" style="max-width: 440px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+    <h2 style="text-align: center; color: #188447; margin-bottom: 24px;">Вход в Личный кабинет</h2>
+    {% if messages %}
+    <div style="margin-bottom: 12px;">
+        {% for message in messages %}
+        <div style="
+            padding:10px 12px;border-radius:8px;margin:8px 0;
+            {% if message.tags == 'success' %}background:#eaf8f0;color:#0c6a2d;border:1px solid #bfe3cb;
+            {% elif message.tags == 'error' %}background:#fdecea;color:#611a15;border:1px solid #f5c6cb;
+            {% else %}background:#eef7ff;color:#1c4a7f;border:1px solid #c8def7;{% endif %}
+        ">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div style="max-width: 400px; margin: 0 auto;">
+            <p style="text-align: left;">
+                <label for="id_username">Имя пользователя</label><br>
+                {{ form.username }}
+            </p>
+            <p style="text-align: left;">
+                <label for="id_password">Пароль</label><br>
+                {{ form.password }}
+            </p>
+        </div>
+        {% if form.non_field_errors %}
+            <div style="color: #d9534f; font-size: 0.9rem; margin-bottom: 12px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        <button type="submit" style="
+            display: block;
+            margin: 0 auto;
+            background: #188447;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 500;
+        ">Войти</button>
+    </form>
+
+    <p style="text-align: center; margin: 16px 0; font-size: 0.95rem;">
+        <a href="{% url 'password_reset' %}" style="color: #166db2; text-decoration: none;">Забыли пароль?</a>
+    </p>
+
+    <hr style="border: 1px solid #e0e0e0; margin: 32px 0;">
+
+    <p style="text-align: center; font-size: 0.98rem; color: #222;">
+        Нет аккаунта?
+    </p>
+    <p style="text-align: center; margin: 12px 0;">
+        <a href="{% url 'accounts:client_register' %}" style="
+            display: inline-block;
+            background: #fff;
+            color: #188447;
+            border: 2px solid #188447;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.18s;
+        "
+        onmouseover="this.style.backgroundColor='#eaf6f6';"
+        onmouseout="this.style.backgroundColor='#fff';">
+            📝 Зарегистрироваться как клиент
+        </a>
+    </p>
+</div>
+{% endblock %}

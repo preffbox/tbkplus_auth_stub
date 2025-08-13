@@ -1,0 +1,33 @@
+{# templates/accounts/director_dashboard.html #}
+{% extends "base.html" %}
+{% block title %}Личный кабинет — Руководитель{% endblock %}
+{% block content %}
+<div class="auth-container" style="max-width: 1100px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 12px;">
+  <h2 style="color:#188447;">ЛК Руководителя</h2>
+  <p>Доступ ко всем дашбордам, мониторинг процессов и ключевых показателей компании.</p>
+  <div style="margin-top:20px;">
+    <h3>Общий мониторинг</h3>
+    <div style="border:1px solid #ddd; padding:10px; border-radius:8px; min-height:150px;">
+      <p class="muted">Сводная информация по отделам будет отображаться здесь...</p>
+    </div>
+  </div>
+  <div style="margin-top:20px;">
+    <h3>Быстрый доступ к дашбордам</h3>
+    <ul>
+      <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'client' %}">Клиент</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'agent' %}">Агент</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'manager' %}">Менеджер</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'specialist' %}">Специалист</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'head_customs' %}">Рук. ОТО</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'head_clients' %}">Рук. клиентского отдела</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'accountant' %}">Бухгалтер</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'legal' %}">Юрист</a>
+        <a class="tbk-btn" href="{% url 'accounts:switch_role' 'internal_attractor' %}">Внутренний привлеченец</a>
+        <!-- Сбросить имитацию и вернуться к обычной логике -->
+        <a class="tbk-btn tbk-btn-primary" href="{% url 'accounts:switch_role' 'director' %}">Сбросить (режим директора)</a>
+      </div>
+    </ul>
+  </div>
+</div>
+{% endblock %}

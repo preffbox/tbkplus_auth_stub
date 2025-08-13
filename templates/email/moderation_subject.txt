@@ -1,0 +1,1 @@
+Запрос на регистрацию сотрудника — {{ pending.company_name }} (ИНН {{ pending.inn }})

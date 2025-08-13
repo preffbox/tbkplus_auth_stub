@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Регистрация клиента — ТБК Плюс{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 520px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+  <h2 style="text-align: center; color: #188447; margin-bottom: 8px;">Регистрация клиента</h2>
+  {% if ref_agent %}
+    <p style="text-align:center; margin: 0 0 16px 0; color:#166db2;">
+      Регистрация по приглашению агента:
+      <strong>{{ ref_agent.get_full_name|default:ref_agent.username }}</strong>
+    </p>
+  {% endif %}
+
+  {% if messages %}
+    <div style="margin-bottom: 12px;">
+      {% for message in messages %}
+        <div style="
+          padding:10px 12px;border-radius:8px;margin:8px 0;
+          {% if message.tags == 'success' %}background:#eaf8f0;color:#0c6a2d;border:1px solid #bfe3cb;
+          {% elif message.tags == 'error' %}background:#fdecea;color:#611a15;border:1px solid #f5c6cb;
+          {% else %}background:#eef7ff;color:#1c4a7f;border:1px solid #c8def7;{% endif %}
+        ">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form id="registerForm" method="post" novalidate action="{% url 'accounts:client_register' %}">
+    {% csrf_token %}
+    <div style="display:grid; gap:12px;">
+      {{ form.non_field_errors }}
+      
+      <p>
+        <label for="id_email">E‑mail</label><br>
+        {{ form.email }}
+        {{ form.email.errors }}
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <p style="margin:0;">
+          <label for="id_first_name">Имя</label><br>
+          {{ form.first_name }}
+          {{ form.first_name.errors }}
+        </p>
+        <p style="margin:0;">
+          <label for="id_last_name">Фамилия</label><br>
+          {{ form.last_name }}
+          {{ form.last_name.errors }}
+        </p>
+      </div>
+      <p>
+        <label for="id_company_name">Краткое название компании</label><br>
+        {{ form.company_name }}
+        {{ form.company_name.errors }}
+      </p>
+      <p>
+        <label for="id_inn">ИНН</label><br>
+        {{ form.inn }}
+        {{ form.inn.errors }}
+      </p>
+    </div>
+
+    <button type="submit" style="
+      display:block;width:100%;margin-top:12px;
+      background:#188447;color:#fff;border:none;padding:12px 16px;border-radius:8px;
+      font-size:1rem;font-weight:600;cursor:pointer;
+    ">Зарегистрироваться</button>
+  </form>
+
+  <p style="text-align:center; margin: 14px 0 0 0;">
+    <a href="{% url 'login' %}" style="color:#166db2; text-decoration:none;">Уже есть аккаунт? Войти</a>
+  </p>
+
+  <hr style="border: 1px solid #eaeaea; margin: 20px 0;">
+
+  <h3 style="margin:0 0 8px 0; color:#333; font-size:1.05rem;">Не пришло письмо с подтверждением?</h3>
+    <form id="resendForm" method="post" action="/accounts/register/resend/" style="display:grid; gap:10px;">
+    {% csrf_token %}
+    <label for="id_resend_email">E‑mail для повторной отправки</label>
+    <input id="id_resend_email" name="email" type="email" placeholder="name@example.com"
+          value="{{ last_email|default:'' }}"
+          style="width:100%; padding:10px; border:1px solid #dcdcdc; border-radius:8px;">
+    <button type="submit" id="resendBtn" style="
+      display:block;width:100%;
+      background:#fff;color:#188447;border:2px solid #188447;padding:10px 16px;border-radius:8px;
+      font-weight:600; cursor:pointer;
+    ">Отправить письмо ещё раз</button>
+  </form>
+
+  <script>
+  // обязательные поля
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    const reqIds = ['id_email', 'id_first_name', 'id_last_name', 'id_company_name', 'id_inn'];
+    for (const id of reqIds) {
+      const el = document.getElementById(id);
+      if (!el || !el.value.trim()) {
+        e.preventDefault();
+        alert("Заполните обязательные поля для регистрации!");
+        if (el) el.focus();
+        return false;
+      }
+    }
+    // быстрая проверка ИНН на клиенте
+    const innEl = document.getElementById('id_inn');
+    const inn = (innEl.value || '').replace(/\D/g,'');
+    if (!(inn.length === 10 || inn.length === 12)) {
+      e.preventDefault();
+      alert("ИНН должен содержать 10 или 12 цифр.");
+      innEl.focus();
+      return false;
+    }
+  });
+
+  // маска: только цифры, максимум 12
+  (function(){
+    const innEl = document.getElementById('id_inn');
+    if (!innEl) return;
+    innEl.addEventListener('input', function(){
+      this.value = this.value.replace(/\D/g,'').slice(0,12);
+    });
+  })();
+
+  // автокапс Имени/Фамилии
+  (function(){
+    function cap(s){ s = s.trim(); return s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s; }
+    const f = document.getElementById('id_first_name');
+    const l = document.getElementById('id_last_name');
+    if (f) f.addEventListener('blur', function(){ this.value = cap(this.value); });
+    if (l) l.addEventListener('blur', function(){ this.value = cap(this.value); });
+  })();
+
+  // "повторная отправка" — подложим email в hidden
+  document.getElementById('resendBtn').addEventListener('click', function(){
+    var email = document.getElementById('id_email').value.trim();
+    if(!email){
+      alert("Введите e‑mail в форму выше.");
+      document.getElementById('id_email').focus();
+      return;
+    }
+    document.getElementById('resend_email').value = email;
+  });
+  
+  // Синхронизация: при вводе в верхнее поле email дублируем в блок повторной отправки
+  (function(){
+    const topEmail = document.getElementById('id_email');
+    const resendEmail = document.getElementById('id_resend_email');
+    if (topEmail && resendEmail) {
+      // если last_email пришёл из сервера — уже в value resendEmail
+      // иначе берём из верхнего поля
+      if (!resendEmail.value && topEmail.value) {
+        resendEmail.value = topEmail.value.trim();
+      }
+      topEmail.addEventListener('input', function(){
+        resendEmail.value = this.value.trim();
+      });
+    }
+  })();
+
+  // попап после редиректа (по сообщениям)
+  (function(){
+    {% if messages %}
+      {% for m in messages %}
+        {% if m == "ok_register" %}
+          document.getElementById('popupText').innerText = "Письмо отправлено. Проверьте почту.";
+          document.getElementById('popup').style.display = 'flex';
+        {% elif m == "ok_resend" %}
+          document.getElementById('popupText').innerText = "Письмо отправлено повторно.";
+          document.getElementById('popup').style.display = 'flex';
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  })();
+  </script>
+  {# …твой существующий шаблон формы регистрации… #}
+
+  {# === МОДАЛЬНОЕ ОКНО УВЕДОМЛЕНИЯ === #}
+  <style>
+    .tbk-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9998}
+    .tbk-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:9999;background:#fff;border-radius:12px;max-width:520px;width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.2);font-family:'Segoe UI',Arial,sans-serif}
+    .tbk-modal header{padding:14px 18px;border-bottom:1px solid #eef1f4;font-weight:700;color:#188447}
+    .tbk-modal .tbk-modal-body{padding:16px 18px;line-height:1.5;color:#333}
+    .tbk-modal footer{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;border-top:1px solid #eef1f4}
+    .tbk-btn{appearance:none;border:1px solid #d6dbe1;background:#f7f9fb;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+    .tbk-btn-primary{background:#188447;color:#fff;border-color:#188447}
+  </style>
+
+  <div class="tbk-modal-backdrop" id="tbkRegBackdrop" aria-hidden="true"></div>
+  <div class="tbk-modal" id="tbkRegModal" role="dialog" aria-modal="true" aria-labelledby="tbkRegTitle" aria-describedby="tbkRegDesc">
+    <header id="tbkRegTitle">Сообщение</header>
+    <div class="tbk-modal-body" id="tbkRegDesc"></div>
+    <footer>
+      <button type="button" class="tbk-btn tbk-btn-primary" id="tbkRegOk">ОК</button>
+    </footer>
+  </div>
+
+  {# передаём messages «невидимо» в JS #}
+  {% if messages %}
+    <div id="tbkFlash"
+        data-msgs='{% for m in messages %}{{ m }}{% if not forloop.last %}||{% endif %}{% endfor %}'
+        data-tags='{% for m in messages %}{{ m.tags }}{% if not forloop.last %}||{% endif %}{% endfor %}'
+        style="display:none"></div>
+  {% endif %}
+
+  <script>
+  (function(){
+    function openModal(html){
+      var b = document.getElementById('tbkRegBackdrop');
+      var m = document.getElementById('tbkRegModal');
+      var d = document.getElementById('tbkRegDesc');
+      var ok = document.getElementById('tbkRegOk');
+      d.innerHTML = html;
+      b.style.display = 'block';
+      m.style.display = 'block';
+      ok.focus();
+      function close(){ b.style.display='none'; m.style.display='none'; ok.removeEventListener('click', close); }
+      ok.addEventListener('click', close);
+      b.addEventListener('click', close);
+      document.addEventListener('keydown', function onEsc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown', onEsc);} });
+    }
+
+    var node = document.getElementById('tbkFlash');
+    if(!node) return;
+
+    var msgs = (node.dataset.msgs || '').split('||').filter(Boolean);
+    // берём первый «служебный» код и показываем дружелюбный текст
+    if(!msgs.length) return;
+
+    var code = msgs[0];
+
+    if(code === 'activation_sent'){
+      openModal(
+        '<p>Регистрация принята. Мы отправили письмо с подтверждением на ваш e‑mail.</p>' +
+        '<p>Откройте письмо и перейдите по ссылке, чтобы активировать аккаунт и установить пароль.</p>' +
+        '<p style="color:#6b7280;font-size:.95rem;">Если письма нет — проверьте папку «Спам» или воспользуйтесь кнопкой «Отправить письмо ещё раз» ниже.</p>'
+      );
+    } else if(code === 'moderation_sent'){
+      openModal(
+        '<p>Заявка зарегистрирована.</p>' +
+        '<p>По указанному ИНН уже есть аккаунты. Мы уведомили модератора, и после проверки вам придёт письмо с дальнейшими инструкциями.</p>'
+      );
+    } else if(code === 'resend_sent'){
+      openModal('<p>Мы отправили письмо ещё раз. Проверьте почту (и папку «Спам»).</p>');
+    } else if(code.indexOf('Не удалось отправить письмо') === 0){
+      // на случай ошибок из views
+      openModal('<p style="color:#b51d2a;">'+code+'</p>');
+    }
+  })();
+  </script>
+</div>
+{% endblock %}

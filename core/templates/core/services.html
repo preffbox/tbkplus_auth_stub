@@ -1,0 +1,140 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Услуги | ТБК Плюс{% endblock %}
+
+{% block content %}
+<div style="max-width: 1160px; margin: 32px auto 0;">
+    <h2 style="color:#188447; text-align:center; font-size:1.55rem; margin-bottom:22px;">Наши услуги</h2>
+    <div style="display: flex; align-items: flex-start; gap: 32px;">
+        <!-- Фото-призыв -->
+        <div style="flex:1 1 260px; min-width: 220px; text-align: center;">
+            <img src="{% static 'img/service_all.png' %}" alt="Сотрудничество" style="max-width: 230px; border-radius: 14px;">
+        </div>
+        <!-- Карточки услуг -->
+        <div style="flex:3 1 660px; display:flex; gap:30px; flex-wrap:wrap; justify-content:center;">
+            <!-- Карточка 1 -->
+            <div class="service-card" data-service="customs">
+                <img src="{% static 'img/service1.png' %}" alt="Таможенные операции" style="width:110px;">
+                <h3 style="color:#166db2; margin:10px 0 8px 0;">Таможенные операции</h3>
+                <div style="font-size:0.98rem; color:#333; margin-bottom:10px;">
+                    Полное сопровождение таможенных процедур вашего бизнеса.
+                </div>
+            </div>
+            <!-- Карточка 2 -->
+            <div class="service-card" data-service="teo">
+                <img src="{% static 'img/service2.png' %}" alt="ТЭО" style="width:110px;">
+                <h3 style="color:#166db2; margin:10px 0 8px 0;">ТЭО</h3>
+                <div style="font-size:0.98rem; color:#333; margin-bottom:10px;">
+                    Логистика, портовые и складские услуги, сопровождение доставки.
+                </div>
+            </div>
+            <!-- Карточка 3 -->
+            <div class="service-card" data-service="law">
+                <img src="{% static 'img/service3.jpg' %}" alt="Юридические услуги" style="width:110px;">
+                <h3 style="color:#166db2; margin:10px 0 8px 0;">Юридические услуги</h3>
+                <div style="font-size:0.98rem; color:#333; margin-bottom:10px;">
+                    Комплексная правовая поддержка по вопросам ВЭД.
+                </div>
+            </div>
+            <!-- Карточка 4 -->
+            <div class="service-card" data-service="referral">
+                <img src="{% static 'img/referral.png' %}" alt="Реферальная программа" style="width:110px;">
+                <h3 style="color:#166db2; margin:10px 0 8px 0;">Реферальная программа</h3>
+                <div style="font-size:0.98rem; color:#333; margin-bottom:10px;">
+                    Партнерская программа для рекомендателей и клиентов.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal-bg" style="display:none;">
+    <div class="modal-window">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <div id="modal-content"></div>
+    </div>
+</div>
+
+<style>
+.service-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px #166db217;
+    padding: 18px 14px 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow .18s, transform .16s;
+    width: 220px;
+}
+.service-card:hover {
+    box-shadow: 0 6px 20px #18844727;
+    transform: translateY(-3px) scale(1.04);
+}
+.modal-bg {
+    position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(22, 109, 178, 0.13);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1111;
+}
+.modal-window {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 36px #18844725;
+    padding: 38px 32px 28px 32px;
+    max-width: 500px;
+    min-width: 310px;
+    position: relative;
+    text-align: left;
+}
+.close-btn {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    background: none;
+    border: none;
+    font-size: 2.3rem;
+    color: #aaa;
+    cursor: pointer;
+}
+</style>
+
+<script>
+const descriptions = {
+    customs: `
+        <h2 style="color:#188447;">Таможенные операции</h2>
+        <p><b>Комплексное сопровождение внешнеэкономической деятельности.</b> Оформление и выпуск любых видов ДТ, электронные процедуры, контроль на каждом этапе. Ваш бизнес экономит время и снижает риски. <b>SEO:</b> оформление грузов, электронная ДТ, услуги таможенного представителя, автоматизация таможенных операций.</p>
+    `,
+    teo: `
+        <h2 style="color:#188447;">Транспортно-экспед. обслуживание (ТЭО)</h2>
+        <p><b>Комплексная логистика без компромиссов!</b> От контейнера в порту до полки вашего склада: экспедиция, перевозки, мультимодальные маршруты, отслеживание грузов онлайн, гибкая работа с перевозчиками. <b>SEO:</b> мультимодальные перевозки, экспедиторские услуги, сопровождение грузов, логистические решения для импортеров и экспортеров.</p>
+    `,
+    law: `
+        <h2 style="color:#188447;">Юридические услуги</h2>
+        <p><b>Практическая защита бизнеса и репутации.</b> Юридическая экспертиза в таможенных спорах, консультации по валютному контролю, подготовка документов, помощь при проверках, возврат пошлин, оспаривание решений, судебные процессы по ВЭД. <b>SEO:</b> таможенный юрист, споры с ФТС, арбитраж по ВЭД, правовая поддержка участников ВЭД.</p>
+    `,
+    referral: `
+        <h2 style="color:#188447;">Реферальная программа</h2>
+        <p><b>Делитесь успехом — получайте прибыль!</b> Кэшбэк за каждого приведённого клиента, премии, специальная линия поддержки для партнёров. <b>SEO:</b> реферальная программа для бизнеса, бонусы за рекомендации, партнерские программы ВЭД.</p>
+    `
+};
+
+document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const key = card.dataset.service;
+        document.getElementById('modal-content').innerHTML = descriptions[key];
+        document.getElementById('modal').style.display = 'flex';
+    });
+});
+
+function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+window.onclick = function(event) {
+    if (event.target === document.getElementById('modal')) {
+        closeModal();
+    }
+};
+</script>
+{% endblock %}

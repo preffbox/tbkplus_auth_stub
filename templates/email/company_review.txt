@@ -1,0 +1,19 @@
+Новая заявка по существующему ИНН
+
+Компания: {{ pending.company_name }}
+ИНН: {{ pending.inn }}
+Заявитель: {{ pending.last_name }} {{ pending.first_name }} <{{ pending.email }}>
+
+{% if existing_users %}
+Уже зарегистрированные пользователи:
+{% for u in existing_users %}
+- {{ u.email }} — {{ u.last_name }} {{ u.first_name }} — {{ u.date_joined }}
+{% endfor %}
+{% else %}
+По этому ИНН активных пользователей не найдено.
+{% endif %}
+
+Одобрить: {{ approve_url }}
+Отклонить: {{ deny_url }}
+
+© {% now "Y" %} ТБК Плюс

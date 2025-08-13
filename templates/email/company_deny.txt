@@ -1,0 +1,6 @@
+Здравствуйте, {{ pending.last_name }} {{ pending.first_name }}!
+
+К сожалению, ваша регистрация по компании {{ pending.company_name }} (ИНН {{ pending.inn }}) отклонена.
+Если это недоразумение, напишите нам: info@tbkplus.ru
+
+© {% now "Y" %} ТБК Плюс

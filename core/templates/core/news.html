@@ -1,0 +1,73 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Новости | ТБК Плюс{% endblock %}
+
+{% block meta %}
+<meta name="description" content="Новости компании ТБК Плюс: свежие события, важные изменения, достижения, советы юристов, новые услуги и предложения. Будьте в курсе всех новостей нашей компании.">
+<meta property="og:title" content="Новости | ТБК Плюс">
+<meta property="og:description" content="Последние новости компании ТБК Плюс: актуальные события, анонсы, советы юристов, обновления и достижения.">
+<meta property="og:url" content="https://tbkplus.ru/news/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tbkplus.ru/static/img/logo.png">
+{% endblock %}
+
+{% block content %}
+<section style="max-width:760px; margin:40px auto 32px auto;">
+    <h2 style="color:#188447; text-align:center; font-size:2.1rem; margin-bottom:24px;">Новости компании</h2>
+
+    {% for news in news_list %}
+        <article style="background:#f8fafd; border-radius:14px; box-shadow:0 1px 8px #18844710; margin:0 0 36px 0; overflow:hidden;">
+            <!-- Статус и дата -->
+            <div style="padding:16px 28px 0 28px; font-size:0.98rem; color:#188447;">
+                {% if news.status == "good" %}
+                    <span style="background:#d8f9e4; color:#188447; padding:3px 10px; border-radius:7px;">Это здорово!</span>
+                {% elif news.status == "sad" %}
+                    <span style="background:#fbe7e9; color:#da3b3b; padding:3px 10px; border-radius:7px;">Это грустно!</span>
+                {% elif news.status == "legal" %}
+                    <span style="background:#fde8e8; color:#d9534f; padding:3px 10px; border-radius:7px; font-weight:600;">Советуют наши юристы</span>
+                {% else %}
+                    <span style="background:#f2f7fc; color:#166db2; padding:3px 10px; border-radius:7px;">Для сведения</span>
+                {% endif %}
+                <span style="margin-left:16px; color:#666;">{{ news.date|date:"d.m.Y" }}</span>
+            </div>
+
+            <!-- Заголовок -->
+            <div style="padding:12px 28px 8px 28px;">
+                <div style="font-size:1.13rem; color:#222; font-weight:600; line-height: 1.6; text-align: justify; margin-bottom:10px;">
+                    {{ news.title }}
+                </div>
+            </div>
+
+            <!-- Изображение (над текстом) -->
+            {% if news.image %}
+                <div style="padding:0 28px 12px 28px; text-align:center;">
+                    <img src="{{ news.image.url }}" alt="Фото к новости" style="max-width:100%; height:auto; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                </div>
+            {% endif %}
+
+            <!-- Текст новости (выровнено по ширине) -->
+            <div style="
+                padding: 0 28px 16px 28px;
+                color: #333;
+                font-size: 1.02rem;
+                line-height: 1.6;
+                text-align: justify;
+            ">
+                {{ news.get_content_safe|linebreaks }}
+            </div>
+
+            <!-- PDF-файл (опционально) -->
+            {% if news.pdf %}
+                <div style="padding:0 28px 16px 28px;">
+                    <a href="{{ news.pdf.url }}" target="_blank" style="color:#188447; text-decoration:underline; font-size:1.05rem;">
+                        📄 PDF-файл для скачивания
+                    </a>
+                </div>
+            {% endif %}
+        </article>
+    {% empty %}
+        <div style="color:#999; text-align:center; margin:48px 0 36px 0;">Новостей пока нет.</div>
+    {% endfor %}
+</section>
+{% endblock %}

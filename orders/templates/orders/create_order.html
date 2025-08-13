@@ -1,0 +1,11 @@
+<h2>Новое поручение</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ order_form.as_p }}
+  <h3>Документы</h3>
+  {{ formset.management_form }}
+  {% for form in formset %}
+    {{ form.as_p }}
+  {% endfor %}
+  <button type="submit">Создать поручение</button>
+</form>

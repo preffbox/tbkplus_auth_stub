@@ -1,0 +1,499 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}ТБК Плюс – таможенный представитель, логистика и ВЭД. Оформление грузов в РФ{% endblock %}
+{% block meta %}
+<!-- SEO МЕТА-ТЕГИ -->
+<meta name="description" content="ТБК Плюс – профессиональное таможенное оформление, транспортно-экспедиционные услуги, юридическое сопровождение ВЭД. Более 25 лет опыта.">
+<meta name="keywords" content="ТБК Плюс, таможенное оформление, таможенный представитель, логистика, ВЭД, услуги, декларация, таможенные споры, юрист">
+<meta property="og:title" content="ТБК Плюс – технологии, безопасность, комфорт">
+<meta property="og:description" content="Эксперты по внешнеэкономической деятельности. Комплексное оформление, поддержка и автоматизация бизнес-процессов">
+<meta property="og:url" content="https://tbkplus.ru/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tbkplus.ru/static/img/logo.png">
+
+<!-- Микроразметка Организации -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ТБК Плюс",
+    "url": "https://tbkplus.ru/",
+    "logo": "https://tbkplus.ru/static/img/logo.png",
+    "description": "ТБК Плюс – профессиональное таможенное оформление, транспортно-экспедиционные услуги, юридическое сопровождение ВЭД.",
+    "address": {
+        "@type": "PostalAddress",
+        "postalCode": "170002",
+        "addressRegion": "Тверская область",
+        "addressLocality": "Тверь",
+        "streetAddress": "Александровский переулок, дом 2А, офис 4",
+        "addressCountry": "Россия"
+    },
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+7-XXX-XXX-XX-XX",
+        "contactType": "customer service",
+        "areaServed": "RU",
+        "email": "info@tbkplus.ru"
+    }
+}
+</script>
+
+{% endblock %}
+
+{% block content %}
+<!-- 1) О компании + Новости -->
+<div class="company-news-wrapper">
+    <section class="company-section">
+        <div style="margin-bottom: 0;">
+            <h1 style="
+                color: #188447;
+                font-size: 2.5rem;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                text-align: center;
+                font-weight: 700;
+                margin-bottom: 0;">
+                ТБК Плюс
+            </h1>
+            <div style="
+                color: #166db2;
+                font-size: 1.35rem;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                text-align: center;
+                font-weight: 500;
+                margin-top: 0;">
+                Технологии. Безопасность. Комфорт.
+            </div>
+        </div>
+        <p style="color:#222; font-size:1.07rem; text-align:justify; margin-top:16px;">
+            Компания <b>ТБК Плюс</b> — ваш надежный партнёр во внешнеэкономической деятельности! Наши эксперты более 25 лет помогают бизнесу уверенно преодолевать таможенные барьеры, обеспечивая безопасное оформление грузов, логистику под ключ и комплексное юридическое сопровождение. Доверьте ваш успех профессионалам с безупречной репутацией.
+        </p>
+    </section>
+    <aside class="news-section">
+        <h2>Новости</h2>
+        <ul>
+            {% for news in news_list|slice:":4" %}
+                <li>
+                    <b>{{ news.date|date:"d.m.Y" }}</b>:
+                    <span class="news-title 
+                        {% if news.status == 'good' %}news-good
+                        {% elif news.status == 'sad' %}news-sad
+                        {% elif news.status == 'legal' %}news-legal
+                        {% else %}news-info{% endif %}">
+                        {{ news.title }}
+                    </span>
+                </li>
+            {% empty %}
+                <li>Нет новостей.</li>
+            {% endfor %}
+            <li>
+                <a href="{% url 'news' %}" style="color:#188447; text-decoration:underline;">Все новости →</a>
+            </li>
+        </ul>
+    </aside>
+</div>
+
+<!-- 2) Наши услуги -->
+<section style="max-width:1200px; margin:32px auto;">
+    <h2 class="section-title">Наши услуги</h2>
+    <div id="services-row" class="cards-grid">
+        <div onclick="openServiceModal(1)" class="card">
+            <picture>
+                <source srcset="{% static 'img/service1.webp' %}" type="image/webp">
+                <img src="{% static 'img/service1.png' %}" alt="Таможенные операции">
+            </picture>
+            <h3>Таможенные операции</h3>
+            <p>Проведение всех этапов таможенных операций для вашего бизнеса — быстро, прозрачно и в соответствии с законом.</p>
+        </div>
+        <div onclick="openServiceModal(2)" class="card">
+            <picture>
+                <source srcset="{% static 'img/service2.webp' %}" type="image/webp">
+                <img src="{% static 'img/service2.png' %}" alt="ТЭО">
+            </picture>
+            <h3>ТЭО</h3>
+            <p>Мультимодальная логистика, портовые и складские услуги, полное сопровождение доставки груза — под ключ.</p>
+        </div>
+        <div onclick="openServiceModal(3)" class="card">
+            <picture>
+                <source srcset="{% static 'img/service3.webp' %}" type="image/webp">
+                <img src="{% static 'img/service3.jpg' %}" alt="Юридические услуги">
+            </picture>
+            <h3>Юридические услуги</h3>
+            <p>Комплексная правовая поддержка — от консультаций до представительства в судах по всем вопросам ВЭД.</p>
+        </div>
+        <div onclick="openServiceModal(4)" class="card">
+            <picture>
+                <source srcset="{% static 'img/referral.webp' %}" type="image/webp">
+                <img src="{% static 'img/referral.png' %}" alt="Реферальная программа">
+            </picture>
+            <h3>Реферальная программа</h3>
+            <p>Делитесь контактами — получайте бонусы! Поддержка на каждом этапе сотрудничества.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 3) Наши преимущества -->
+<section style="background:#fff; border-radius:14px; box-shadow:0 4px 18px #166db217; padding:32px; max-width:1200px; margin:0 auto 36px auto;">
+    <h2 class="section-title">Наши преимущества</h2>
+    <div class="cards-grid">
+        <div onclick="openAdvModal(1)" class="card">
+            <div style="font-size:5rem; color:#188447;">🤝</div>
+            <h3>Открытость и сервис</h3>
+            <p>Прозрачное общение, мгновенные решения и индивидуальный подход.</p>
+        </div>
+        <div onclick="openAdvModal(2)" class="card">
+            <div style="font-size:5rem; color:#166db2;">🔍</div>
+            <h3 style="color:#188447;">Внутренний контроль</h3>
+            <p>Автоматизированный мониторинг, мгновенная реакция и полный контроль.</p>
+        </div>
+        <div onclick="openAdvModal(3)" class="card">
+            <div style="font-size:5rem; color:#188447;">🛡️</div>
+            <h3>Правовая поддержка</h3>
+            <p>Практикующие юристы и эксперты, 180+ выигранных дел, уникальные методики защиты интересов клиента.</p>
+        </div>
+        <div onclick="openAdvModal(4)" class="card">
+            <div style="font-size:5rem; color:#166db2;">🤖</div>
+            <h3 style="color:#188447;">Цифровые агенты и ИИ</h3>
+            <p>AI-решения для ускорения процессов и повышения надёжности.</p>
+        </div>
+    </div>
+</section>
+
+<!-- МОДАЛЬНЫЕ ОКНА с поддержкой мобильных устройств -->
+<style>
+#modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 60, 61, 0.36);
+    z-index: 1999;
+    transition: background 0.18s;
+}
+#modal-content {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    max-width: 95vw;
+    max-height: 95vh;
+    width: 440px;
+    min-width: 250px;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 36px #0e2633a1;
+    z-index: 2000;
+    overflow: auto;
+    padding: 24px 18px 18px 18px;
+    animation: modalPop 0.24s cubic-bezier(.21,1.02,.72,1.09);
+}
+@keyframes modalPop { 0% {opacity:0; transform:scale(0.7) translate(-50%,-50%);} 100% {opacity:1; transform:scale(1) translate(-50%,-50%);} }
+#modal-content::-webkit-scrollbar { width: 8px; background: #f3f3f3;}
+#modal-content::-webkit-scrollbar-thumb { background: #b9d8d3; border-radius: 5px;}
+#modal-text { max-height: 60vh; overflow-y: auto; }
+.close-btn {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    font-size: 2rem;
+    color: #166db2;
+    cursor: pointer;
+    background: #eaf6f6;
+    border: none;
+    border-radius: 50%;
+    width: 37px;
+    height: 37px;
+    line-height: 35px;
+    text-align: center;
+    z-index: 2010;
+    box-shadow: 0 1px 7px #0e26331a;
+    transition: background 0.18s;
+}
+.close-btn:active, .close-btn:focus { background: #bddede;}
+@media (max-width: 600px) {
+    #modal-content { width: 98vw; min-width: 0; max-width: 99vw; max-height: 95vh; padding: 16px 5vw 10px 5vw;}
+    .close-btn { right: 5vw; top: 8px;}
+}
+body.modal-open { overflow: hidden !important; touch-action: none; }
+</style>
+
+<div id="modal-bg" onclick="closeModal()"></div>
+<div id="modal-content" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+    <button type="button" class="close-btn" onclick="closeModal()" aria-label="Закрыть модальное окно">&times;</button>
+    <div id="modal-text"></div>
+</div>
+
+<script>
+function openServiceModal(n) {
+    const txt = [
+        '',
+        // 1. Таможенные операции
+        `<h3 style="color:#166db2; margin-bottom:10px;">🚛 Таможенные операции</h3>
+        <div style="font-size:1.06rem; color:#188447; margin-bottom:8px;">Ваши грузы — под нашим профессиональным контролем</div>
+        <ol style="text-align:left; font-size:1rem; padding-left:20px; margin-bottom:13px;">
+            <li><b>Бесплатная консультация.</b> Анализируем задачу, рекомендуем процедуру, готовим перечень документов.</li>
+            <li><b>Заключение договора.</b> Прозрачные условия и честная стоимость — фиксируются официально.</li>
+            <li><b>Подготовка документов.</b> Проверка, заполнение электронной декларации, консультация по всем нюансам.</li>
+            <li><b>Подача и сопровождение.</b> Передача в таможню, быстрые ответы, контроль за сроками, организация досмотров.</li>
+            <li><b>Завершение оформления.</b> Получаете выпущенную ДТ и полный комплект закрывающих документов.</li>
+        </ol>
+        <div style="background:#f2faf5; border-radius:9px; padding:8px 16px; margin-bottom:10px;">
+            <b style="color:#166db2;">Преимущества:</b>
+            <ul style="margin:4px 0 0 16px; color:#188447;">
+                <li>✔ Всё оформление “под ключ” без скрытых комиссий</li>
+                <li>✔ Работаем быстро и прозрачно</li>
+                <li>✔ Вы всегда видите статус вашей декларации</li>
+            </ul>
+        </div>
+        <p style="font-size:1rem; margin-top:12px;">
+            <span style="color:#166db2;">ТБК Плюс — таможенный представитель с отличной репутацией.</span>
+            Мы сопровождаем вас на всех этапах ВЭД и гарантируем безопасность сделки!
+        </p>`,
+        // 2. ТЭО
+        `<h3 style="color:#166db2; margin-bottom:10px;">🚚 Транспортно-экспедиционное обслуживание (ТЭО)</h3>
+        <div style="font-size:1.06rem; color:#188447; margin-bottom:8px;">Логистика для бизнеса — всё под контролем и без лишних хлопот</div>
+        <ol style="text-align:left; font-size:1rem; padding-left:20px; margin-bottom:13px;">
+            <li><b>Заявка и параметры груза.</b> Анализируем, консультируем, рассчитываем маршрут и сроки.</li>
+            <li><b>Подбор маршрута и перевозчика.</b> Мультимодальные перевозки, прозрачная стоимость.</li>
+            <li><b>Оформление заказа.</b> Фиксируем договор, берём ответственность за ваш груз.</li>
+            <li><b>Доставка “от двери до двери”.</b> Контролируем каждый этап, онлайн‑отслеживание.</li>
+            <li><b>Таможенное оформление “под ключ”.</b> Сопровождаем на СВХ, работаем с ФТС, всё по закону.</li>
+            <li><b>Передача груза и документов.</b> Клиенту — все оригиналы, полный отчёт по сделке.</li>
+        </ol>
+        <div style="background:#f2faf5; border-radius:9px; padding:8px 16px; margin-bottom:10px;">
+            <b style="color:#166db2;">Преимущества:</b>
+            <ul style="margin:4px 0 0 16px; color:#188447;">
+                <li>✔ Гарантия сроков</li>
+                <li>✔ Минимизация логистических рисков</li>
+                <li>✔ Удобство для клиента — персональный менеджер</li>
+            </ul>
+        </div>
+        <p style="font-size:1rem; margin-top:12px;">
+            <span style="color:#166db2;">Экспедиторские услуги, мультимодальные перевозки, международная доставка — всё для вашего спокойствия!</span>
+        </p>`,
+        // 3. Юридические услуги
+        `<h3 style="color:#166db2; margin-bottom:10px;">⚖️ Юридические услуги</h3>
+        <div style="font-size:1.06rem; color:#188447; margin-bottom:8px;">Правовая поддержка бизнеса на всех этапах ВЭД</div>
+        <ol style="text-align:left; font-size:1rem; padding-left:20px; margin-bottom:13px;">
+            <li><b>Консультация и анализ ситуации.</b> Оцениваем риски, разъясняем нюансы законодательства, даём чёткую стратегию защиты.</li>
+            <li><b>Сбор и подготовка документов.</b> Комплектуем и проверяем доказательства, письма, иски, претензии.</li>
+            <li><b>Составление процессуальных документов.</b> Готовим жалобы, обращения, защищаем интересы клиента.</li>
+            <li><b>Ведение переговоров и досудебное урегулирование.</b> Представительство в ФТС и иных органах.</li>
+            <li><b>Судебное представительство.</b> Защита в арбитражах и судах общей юрисдикции.</li>
+            <li><b>Постконтроль и исполнение решений.</b> Контроль возврата денег, полное сопровождение до результата.</li>
+        </ol>
+        <div style="background:#f2faf5; border-radius:9px; padding:8px 16px; margin-bottom:10px;">
+            <b style="color:#166db2;">Преимущества:</b>
+            <ul style="margin:4px 0 0 16px; color:#188447;">
+                <li>✔ Сильная команда с реальным опытом работы с ФТС</li>
+                <li>✔ Более 180 выигранных дел и 94% положительных решений</li>
+                <li>✔ Полный спектр юридических услуг для ВЭД</li>
+            </ul>
+        </div>
+        <p style="font-size:1rem; margin-top:12px;">
+            <span style="color:#166db2;">Правовая поддержка — залог вашей уверенности и успешного бизнеса!</span>
+        </p>`,
+        // 4. Реферальная программа
+        `<h3 style="color:#166db2; margin-bottom: 0.4em;">Партнёрская программа компании</h3>
+         <div style="color:#188447; font-size:1.07rem; margin-bottom:10px;">«Давайте зарабатывать вместе!»</div>
+         <div style="margin-bottom:13px;">Приглашаем частных лиц и организации стать частью нашей партнёрской программы!<br>
+         Вы рекомендуете наши услуги — мы благодарим вас за это деньгами.</div>
+         <div style="background:#f2faf5; border-radius:10px; padding:10px 14px; margin-bottom:16px;">
+             <b style="font-size:1.06rem;">💼 Что вы получаете:</b><br>
+             <b>7% от стоимости всех услуг</b>, оказанных по вашей рекомендации.<br>
+             Простая регистрация, прозрачные условия, удобный личный кабинет — всё, чтобы вы зарабатывали легко и с удовольствием.
+         </div>
+         <div style="border-top:1px solid #d7eadd; margin:12px 0 16px 0;"></div>
+         <div style="font-size:1.04rem; margin-bottom:8px;"><b>Как это работает:</b></div>
+         <ol style="margin:0 0 12px 16px; padding:0; color:#222; font-size:0.99rem;">
+           <li><b>Зарегистрируйтесь на сайте.</b> Пройдите быструю регистрацию в качестве Партнёра.</li>
+           <li><b>Направьте нам ИНН Заказчика.</b> Сообщите нам данные потенциального Заказчика наших услуг.</li>
+           <li><b>Подпишите документы.</b> Мы направим вам проект договора и партнёрское соглашение для подписания.</li>
+           <li><b>Получите доступ к Личному кабинету.</b> В ЛК вы отслеживаете ход услуг, их стоимость и начисления.</li>
+           <li><b>Получите своё вознаграждение.</b> После оплаты услуг Заказчиком вы получаете <b>7%</b> от их стоимости.</li>
+         </ol>
+         <div style="border-top:1px solid #d7eadd; margin:12px 0 16px 0;"></div>
+         <div style="margin-bottom:10px;"><b>Почему это выгодно:</b></div>
+         <ul style="color:#166db2; font-size:1.04rem; line-height:1.45;">
+            <li>📈 Прозрачная система начислений — вы всегда видите, за что получаете доход</li>
+            <li>👥 Подходит для всех — частные лица, фрилансеры, компании и агентства</li>
+            <li>🕒 Пассивный доход — зарабатывайте на каждой успешной рекомендации</li>
+            <li>💰 Нет ограничений — привлекайте любое количество клиентов</li>
+            <li>🔒 100% безопасность и конфиденциальность — ваши интересы в приоритете</li>
+         </ul>
+         <div style="text-align:center; margin-top:22px;">
+            <a href="#" class="btn-primary" onclick="event.preventDefault(); openStubModal();" style="background:#188447; color:#fff; padding:10px 22px; border-radius:9px; font-weight:600; font-size:1.07rem; text-decoration:none; transition:background 0.18s;">&#128640; Присоединиться к программе</a>
+        </div>`
+    ];
+    document.getElementById('modal-text').innerHTML = txt[n] || '';
+    showModal();
+}
+
+function openAdvModal(n) {
+    const adv = [
+        '',
+        // 1. Открытость и сервис
+        `<h3 style="color:#166db2;">🤝 Открытость и сервис</h3>
+        <div style="font-size:1.06rem; color:#188447; margin-bottom:8px;">Ваша уверенность — наш главный приоритет!</div>
+        <ul style="font-size:1rem; color:#222; margin-bottom:14px; padding-left:20px;">
+        <li>Все этапы работы и стоимость услуг <b>прозрачны</b> и заранее согласованы.</li>
+        <li>Персональный менеджер всегда на связи, информирует о каждом шаге, решает любые вопросы.</li>
+        <li>Все договорённости фиксируются официально, расчёты подтверждаются <b>документами</b> и доступны в личном кабинете.</li>
+        </ul>
+        <div style="margin-bottom:8px;">
+        <b>Мы предоставляем:</b>
+        <ul style="margin:4px 0 10px 20px; color:#166db2;">
+            <li>Подробную консультацию и понятный <b>договор</b> без “мелкого шрифта”.</li>
+            <li>Индивидуальный подход к бизнесу каждого клиента.</li>
+            <li>Честную систему ценообразования — никаких скрытых комиссий.</li>
+            <li>Возможность <b>дистанционного обмена документами</b> и онлайн‑закрытия сделок.</li>
+            <li>Гибкую обратную связь и прозрачную отчётность.</li>
+        </ul>
+        </div>
+        <div style="margin-bottom:10px;">
+        <b>Почему это выгодно:</b>
+        <ul style="margin:4px 0 0 20px;">
+            <li>Вы всегда знаете, что происходит с вашей <b>декларацией</b> и грузом.</li>
+            <li>Открытая работа снижает издержки, ускоряет оформление, сводит к минимуму ошибки.</li>
+            <li>Нам доверяют клиенты по всей России — мы гарантируем реальный результат без пустых обещаний.</li>
+        </ul>
+        </div>
+        <div style="margin:18px 0 6px 0; color:#166db2; font-weight:500;">
+        Работайте с профессионалами, для которых <b>сервис — стандарт</b>!
+        </div>
+        <div style="color:#188447;">
+        Ваш надёжный <b>таможенный представитель</b> и эксперт по ВЭД — ТБК Плюс.
+        </div>`,
+        // 2. Внутренний контроль
+        `<h3 style="color:#166db2;">🔍 Внутренний контроль: гарантия качества на каждом этапе</h3>
+        <div style="font-size:1.05rem; color:#188447; margin-bottom:8px;">
+            Автоматизированная система контроля качества — каждый этап под надёжным надзором!
+        </div>
+        <ul style="font-size:1rem; color:#222; margin-bottom:13px; padding-left:20px;">
+            <li>Контролируем решения таможенных органов по каждой декларации на товары (ДТ).</li>
+            <li>Отслеживаем корректность, скорость и качество работы персонала.</li>
+            <li>Фиксируем все действия и быстро выявляем задержки и ошибки в режиме реального времени.</li>
+        </ul>
+        <div style="margin-bottom:8px;">
+            <b>Как это работает:</b>
+            <ul style="margin:4px 0 10px 20px; color:#166db2;">
+                <li>Каждая ДТ проходит ежедневную автоматическую проверку на соответствие срокам регистрации и выпуска.</li>
+                <li>Задержки сразу анализируются: причина, источник и план корректирующих действий.</li>
+                <li>Любая ошибка или сбой — основание для немедленного управления и улучшения сервиса.</li>
+                <li>Клиент всегда получает прозрачный отчёт и может быть уверен в объективности контроля.</li>
+            </ul>
+        </div>
+        <div style="margin-bottom:10px;">
+            <b>Цифровое будущее:</b>
+            <ul style="margin:4px 0 0 20px;">
+                <li>Мы создаём нейроассистента контроля качества — искусственный интеллект будет анализировать любые ошибки в работе персонала и взаимодействии с таможней.</li>
+                <li>Ваш бизнес будет под цифровой защитой — вы всегда будете знать все детали и сможете оперативно реагировать на любые вызовы.</li>
+            </ul>
+        </div>
+        <div style="margin:18px 0 6px 0; color:#166db2; font-weight:500;">
+            Постоянный внутренний контроль — залог вашей уверенности и нашего профессионализма!
+        </div>
+        <div style="color:#188447;">
+            Автоматизация, прозрачность и индивидуальный подход к каждой сделке.
+        </div>`,
+        // 3. Правовая поддержка
+        `<h3 style="color:#166db2;">🛡️ Правовая поддержка: экспертность на вашей стороне</h3>
+        <div style="font-size:1.05rem; color:#188447; margin-bottom:8px;">
+            Профессиональная правовая поддержка на каждом этапе взаимодействия с таможней!
+        </div>
+        <ul style="font-size:1rem; color:#222; margin-bottom:13px; padding-left:20px;">
+            <li>Все решения, действия или бездействие таможни — под контролем юристов и экспертов по ВЭД.</li>
+            <li>Бывшие руководители таможенных постов и практикующие юристы в команде: решаем задачи комплексно и “изнутри”.</li>
+            <li>Методика подготовки ответов на запросы таможенных органов: в 97% случаев таможенные органы соглашаются с заявленной стоимостью уже на стадии проверки документов.</li>
+        </ul>
+        <div style="margin-bottom:8px;">
+            <b>Что мы предлагаем:</b>
+            <ul style="margin:4px 0 10px 20px; color:#166db2;">
+                <li>Оперативное подключение к любым спорам с ФТС и проверкам.</li>
+                <li>Судебное сопровождение: более 180 выигранных дел, высокий процент восстановления прав клиентов.</li>
+                <li>Реальные кейсы — не допускаем штрафов, скрупулёзно разбираемся в деталях, предлагаем стратегию под вашу ситуацию.</li>
+                <li>Снижение рисков недостоверной стоимости и административных дел.</li>
+            </ul>
+        </div>
+        <div style="margin-bottom:10px;">
+            <b>Ваша выгода:</b>
+            <ul style="margin:4px 0 0 20px;">
+                <li>Ваш бизнес всегда в “зелёной зоне” доверия таможенных органов.</li>
+                <li>Никаких случайных штрафов, административных дел и внеплановых проверок.</li>
+                <li>Ваша репутация и деньги — под нашей защитой.</li>
+            </ul>
+        </div>
+        <div style="margin:18px 0 6px 0; color:#166db2; font-weight:500;">
+            Правовая поддержка — не просто часть сервиса, а ваша стратегическая безопасность в ВЭД!
+        </div>
+        <div style="color:#188447;">
+            С ТБК Плюс ваши интересы всегда под профессиональной защитой.
+        </div>`,
+        // 4. Цифровые агенты и ИИ
+        `<h3 style="color:#166db2;">🤖 Цифровые агенты и искусственный интеллект</h3>
+        <div style="font-size:1.05rem; color:#188447; margin-bottom:8px;">
+            Инновации для вашего бизнеса: сервис будущего уже сегодня!
+        </div>
+        <ul style="font-size:1rem; color:#222; margin-bottom:13px; padding-left:20px;">
+            <li>В компании введена должность директора по развитию перспективных технологий.</li>
+            <li>Этот сайт — первый продукт цифровой трансформации нашего сервиса.</li>
+            <li>Электронный обмен документами, онлайн‑запросы, автоматизированная проверка статуса оформления.</li>
+            <li>Консультации и поддержка 24/7: всё через сайт, email и мессенджеры в один клик.</li>
+            <li>Ваши данные под надёжной цифровой защитой.</li>
+        </ul>
+        <div style="margin-bottom:8px;">
+            <b>Наши планы — новый уровень цифрового сервиса:</b>
+            <ul style="margin:4px 0 10px 20px; color:#166db2;">
+                <li><b>Нейроменеджер по ВЭД</b> — анализирует ваши запросы, собирает документы, напоминает о сроках, прогнозирует этапы поставки, предупреждает о задержках.</li>
+                <li><b>Нейроассистент по контролю качества</b> — выявляет ошибки на всех этапах, предлагает решения до возникновения проблем.</li>
+                <li><b>Нейроассистент по сбору фактических сведений о товаре</b> — автоматическое формирование досье на каждую поставку, снижение риска ошибок в декларировании.</li>
+                <li><b>Нейроассистент по анализу представленных документов</b> — анализирует комплектность и корректность документов для ФТС России.</li>
+                <li><b>Нейроассистент по классификации товаров (ТН ВЭД)</b> — помогает точно определить код, ускоряет оформление.</li>
+                <li><b>Нейроассистент по контролю включения компонентов в таможенную стоимость</b> — исключает “забытые” элементы, предотвращает доначисления.</li>
+                <li><b>Нейроассистент по конвертации сведений в xml-файлы ФТС России</b> — быстрая подготовка файлов для интеграции с электронными сервисами.</li>
+                <li><b>И другие цифровые помощники</b> — упрощают и ускоряют ваш бизнес!</li>
+            </ul>
+        </div>
+        <div style="margin-bottom:10px;">
+            <b>Почему это важно для вас:</b>
+            <ul style="margin:4px 0 0 20px;">
+                <li>Максимальная скорость работы и снижение человеческого фактора.</li>
+                <li>Постоянный цифровой контроль и прозрачность на каждом этапе.</li>
+                <li>Экономия времени, удобство и уверенность в результате.</li>
+            </ul>
+        </div>
+        <div style="margin:18px 0 6px 0; color:#166db2; font-weight:500;">
+            Инновационные цифровые агенты и AI‑ассистенты ВЭД — для вашего успеха и безопасности.
+        </div>
+        <div style="color:#188447;">
+            Будущее таможенного сервиса — с ТБК Плюс!
+        </div>`
+    ];
+    document.getElementById('modal-text').innerHTML = adv[n] || '';
+    showModal();
+}
+function closeModal() {
+    document.getElementById('modal-bg').style.display = 'none';
+    document.getElementById('modal-content').style.display = 'none';
+    document.getElementById('modal-text').innerHTML = '';
+    document.body.classList.remove('modal-open');
+}
+function openStubModal() {
+    document.getElementById('modal-text').innerHTML = `
+        <h3 style="color:#166db2; margin-top:0;">Модуль в разработке</h3>
+        <p style="color:#333;">Функция регистрации партнёра появится в ближайших обновлениях сайта.<br>
+        Следите за новостями!</p>
+    `;
+    showModal();
+}
+function showModal() {
+    document.getElementById('modal-bg').style.display = 'block';
+    document.getElementById('modal-content').style.display = 'block';
+    document.body.classList.add('modal-open');
+    setTimeout(() => {
+        document.getElementById('modal-content').focus();
+    }, 120);
+}
+</script>
+
+{% endblock %}
